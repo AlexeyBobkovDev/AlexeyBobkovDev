@@ -4,9 +4,9 @@
 - 💞️ I’m looking for collaborating in Backend(Python, PostgreSQL, Go, Docker, Git)
 - 📫 How to reach me:
 
-   - email - alexeybobkovdev@outlook.com
+   - email - alexeybobkovdev@gmail.com
 
-  - Telegram - @AlexeyBobkovRussia
+  - Telegram - @AlexeyBobkovDev
 - 😄 Pronouns: He
 - ⚡ Fun fact: I am very interested in programming
 <!---
