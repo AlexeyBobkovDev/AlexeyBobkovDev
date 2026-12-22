@@ -1,131 +1,83 @@
-[README.md](https://github.com/user-attachments/files/36733164/README.md)
-<div align="center">
+<p align="center">
+  <img src="./profile-header.svg" alt="Alexey Bobkov — Backend engineering, Go and systems" width="100%" />
+</p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090A1A,50:172554,100:2563EB&height=190&section=header&text=Alexey%20Bobkov&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Backend%20Development%20%E2%80%A2%20Systems%20Engineering&descAlignY=60&descSize=16" width="100%" alt="Alexey Bobkov" />
+<p align="center">
+  <a href="https://github.com/AlexeyBobkovDev/tripmate"><strong>TripMate</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/AlexeyBobkovDev?tab=repositories">Repositories</a>
+</p>
 
-<a href="https://readme-typing-svg.demolab.com"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3000&pause=900&color=60A5FA&center=true&vCenter=true&width=650&lines=Building+backend+systems+with+Go;Learning+how+distributed+systems+work;Turning+ideas+into+working+software;Understand.+Build.+Improve." alt="Typing introduction" /></a>
+## About
 
-<a href="https://github.com/AlexeyBobkovDev?tab=repositories"><img src="https://img.shields.io/badge/Repositories-Explore-2563EB?style=for-the-badge&logo=github&logoColor=white" /></a>
-<a href="https://github.com/AlexeyBobkovDev/tripmate"><img src="https://img.shields.io/badge/Featured%20project-TripMate-0F766E?style=for-the-badge&logo=go&logoColor=white" /></a>
-<img src="https://komarev.com/ghpvc/?username=AlexeyBobkovDev&style=for-the-badge&color=1D4ED8&label=PROFILE+VIEWS" alt="Profile views" />
+I'm a student developer focused on **backend engineering with Go**. I like working close to the fundamentals: designing APIs, modeling data, understanding service boundaries, and figuring out how software behaves as it grows.
 
-</div>
+My main project is **[TripMate](https://github.com/AlexeyBobkovDev/tripmate)** — a route-planning platform I'm building end to end. It gives me a place to apply backend engineering to a real product, from domain modeling and PostgreSQL to gRPC contracts, testing, and containerized services.
+
+## What I'm building
+
+### [TripMate](https://github.com/AlexeyBobkovDev/tripmate)
+
+A travel-planning platform that turns trip constraints into structured day itineraries. The initial scope is **Nizhny Novgorod**: start location, interests, available time, opening hours, and meal windows all influence the plan.
+
+**What exists in the current development branch**
+
+- Go application API with user, trip, and route workflows.
+- A separate Go route-generator service connected to the application over gRPC.
+- Versioned Protocol Buffer contracts shared by both services.
+- PostgreSQL for application data and PostGIS-backed storage for geographic places.
+- An early one-day itinerary generation flow that selects candidate places and accounts for opening-hour and meal windows.
+- Docker Compose development environment, database migrations, automated tests, linting, and GitHub Actions workflows.
+
+**What is still being developed**
+
+The planner is not a production navigation engine. Travel legs and timing are still simplified; real road-network routing, broader place coverage, and more robust scheduling are ongoing work. The project is actively evolving, and its repository documents the current implementation in more detail.
+
+## Under the hood
+
+The system is split around two main responsibilities: the application owns users, trips, and route lifecycle; the route-generator owns itinerary generation. Both services use explicit gRPC contracts rather than sharing internal application code.
+
+```mermaid
+flowchart LR
+    Client[Client] -->|HTTP / JSON| API[Go application API]
+    API -->|SQL| AppDB[(Application PostgreSQL)]
+    API -->|gRPC| Planner[Go route generator]
+    Planner -->|SQL| GeoDB[(PostGIS place data)]
+
+    Contracts[Protocol Buffers] -. shared API contract .-> API
+    Contracts -. shared API contract .-> Planner
+
+    classDef service fill:#102A43,stroke:#4C9AFF,color:#F5F9FF,stroke-width:1.5px
+    classDef data fill:#123B36,stroke:#35C6A5,color:#F2FFFC,stroke-width:1.5px
+    classDef contract fill:#29264A,stroke:#A78BFA,color:#F7F4FF,stroke-width:1.5px
+    class API,Planner service
+    class AppDB,GeoDB data
+    class Contracts contract
+```
+
+## Technologies
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=go,postgres,docker,linux,bash,git,githubactions&perline=7" alt="Go, PostgreSQL, Docker, Linux, Bash, Git and GitHub Actions" />
+</p>
+
+| Area | Tools and concepts |
+|---|---|
+| **Backend** | Go, HTTP/JSON APIs, gRPC, Protocol Buffers |
+| **Data** | PostgreSQL, pgx, SQL, PostGIS |
+| **Engineering workflow** | Linux, Docker Compose, Git, GitHub Actions |
+| **Quality** | Unit and integration testing, Testcontainers, GoMock, golangci-lint |
+
+## Current learning
+
+I'm going deeper into **PostgreSQL and geospatial systems**: how PostGIS represents and queries spatial data, how routing engines such as OSRM work with road networks, and how to reason about query plans and performance.
+
+Longer term, I'm working toward the skills needed to design and operate **reliable, high-load backend systems** — with a focus on correctness, performance, and clear trade-offs rather than collecting technologies.
 
 ---
 
-## `whoami`
-
-I'm a student and aspiring **Backend Engineer** from Nizhny Novgorod, Russia.
-
-I'm interested in the engineering behind reliable software: backend architecture, databases, networking, distributed systems, and performance.
-
-I like going beyond making something work. I want to understand **why it works, where it breaks, and how to make it better**.
-
-- Building **TripMate**, a route-planning application.
-- Working primarily with **Go** and **PostgreSQL**.
-- Learning more about **PostGIS, gRPC, system design, and distributed systems**.
-- Interested in useful open-source projects and learning from real-world codebases.
-
-## `current_focus`
-
-<div align="center">
-
-| Focus | Exploring |
-|:---:|:---|
-| **Backend** | Go, API design, service architecture |
-| **Data** | PostgreSQL, SQL, PostGIS, query optimization |
-| **Communication** | REST, gRPC, Protocol Buffers |
-| **Infrastructure** | Linux, Docker, CI/CD |
-| **Engineering** | Algorithms, system design, distributed systems |
-
-</div>
-
-## `featured_project`
-
-<div align="center">
-<a href="https://github.com/AlexeyBobkovDev/tripmate"><img src="https://github-readme-stats.vercel.app/api/pin/?username=AlexeyBobkovDev&repo=tripmate&theme=tokyonight&hide_border=true&border_radius=12" alt="TripMate repository card" /></a>
-</div>
-
-### TripMate
-
-A travel-planning application focused on helping people create and optimize tourist routes.
-
-The project is being developed with a backend-first engineering approach, with an emphasis on clear domain boundaries, route generation, and geographic data.
-
-**Current scope:** one-day routes in Nizhny Novgorod.
-
-[Explore the repository →](https://github.com/AlexeyBobkovDev/tripmate)
-
-## `tech_stack`
-
-<div align="center">
-
-**Languages**
-
-<img src="https://skillicons.dev/icons?i=go,python,postgres&theme=dark" alt="Go, Python, PostgreSQL" />
-
-**Backend, data & infrastructure**
-
-<img src="https://skillicons.dev/icons?i=docker,linux,bash,git,github,vscode&theme=dark" alt="Docker, Linux, Bash, Git, GitHub, VS Code" />
-
-</div>
-
-<sub>Go is my primary language. This stack reflects my current work and learning; I'm continuously expanding it.</sub>
-
-## `under_the_hood`
-
-A simplified view of the TripMate backend direction:
-
-```mermaid
-flowchart TD
-    U["Client"] --> API["Go API service"]
-    API --> DB[("PostgreSQL + PostGIS")]
-    API -->|"gRPC"| RG["Route Generator"]
-    RG -->|"geospatial data"| DB
-
-    classDef app fill:#172554,stroke:#60A5FA,color:#fff
-    classDef data fill:#134E4A,stroke:#2DD4BF,color:#fff
-    class U,API,RG app
-    class DB data
-```
-
-The goal is to keep application logic, route-generation logic, and persistence responsibilities understandable and testable.
-
-## `github_activity`
-
-<div align="center">
-
-<img height="175" src="https://github-readme-stats.vercel.app/api?username=AlexeyBobkovDev&show_icons=true&include_all_commits=true&rank_icon=github&theme=tokyonight&hide_border=true&border_radius=12" alt="GitHub statistics" />
-<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AlexeyBobkovDev&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&border_radius=12" alt="Most used languages" />
-
-<br/>
-
-<img width="70%" src="https://streak-stats.demolab.com?user=AlexeyBobkovDev&theme=tokyonight&hide_border=true&border_radius=12" alt="GitHub contribution streak" />
-
-<br/>
-
-<img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=AlexeyBobkovDev&theme=tokyo-night&hide_border=true&radius=12" alt="Contribution activity graph" />
-
-</div>
-
-## `trophies`
-
-<div align="center">
-<img src="https://github-profile-trophy.vercel.app/?username=AlexeyBobkovDev&theme=tokyonight&no-frame=true&no-bg=true&margin-w=8&row=1" width="95%" alt="GitHub trophies" />
-</div>
-
-## `beyond_the_code`
-
-I believe good engineering comes from curiosity, consistency, and a willingness to understand fundamentals.
-
-I'm not trying to collect technologies. I'm trying to become someone who can design a system, understand its trade-offs, build it, test it, and keep improving it.
-
-<div align="center">
-
-**Understand the fundamentals. Build things that matter. Keep improving.**
-
-<a href="https://github.com/AlexeyBobkovDev?tab=repositories"><img src="https://img.shields.io/badge/Explore%20my%20work-181717?style=for-the-badge&logo=github&logoColor=white" alt="Explore my work" /></a>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563EB,55:172554,100:090A1A&height=100&section=footer" width="100%" alt="" />
-
-</div>
+<p align="center">
+  <a href="https://github.com/AlexeyBobkovDev/tripmate">Explore TripMate</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/AlexeyBobkovDev?tab=repositories">Browse my repositories</a>
+</p>
